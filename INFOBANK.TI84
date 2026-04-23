@@ -1,0 +1,175 @@
+# Algebra + Grammar Tool for TI-84 Plus CE Python
+
+import math
+
+# -----------------------
+# FORMULA BANK
+# -----------------------
+
+formulas = {
+    "quadratic": "ax^2 + bx + c = 0",
+    "slope": "m = (y2 - y1)/(x2 - x1)",
+    "distance": "d = sqrt((x2-x1)^2 + (y2-y1)^2)",
+    "slope_intercept": "y = mx + b", 
+    "point_slope": "y - y1 = m(x - x1)"
+}
+
+# -----------------------
+# SOLVERS
+# -----------------------
+
+def solve_quadratic(a, b, c):
+    disc = b**2 - 4*a*c
+    if disc < 0:
+        return "No real solutions"
+    x1 = (-b + math.sqrt(disc)) / (2*a)
+    x2 = (-b - math.sqrt(disc)) / (2*a)
+    return (x1, x2)
+
+def slope(x1, y1, x2, y2):
+    return (y2 - y1) / (x2 - x1)
+
+def distance(x1, y1, x2, y2):
+    return math.sqrt((x2-x1)**2 + (y2-y1)**2)
+
+def slope_intercept(m, b, x):
+    return m*x + b
+
+# -----------------------
+# GRAMMAR + WRITING BANK
+# -----------------------
+
+colons = [
+    "Must have a complete sentence before the colon",
+    "The part after the colon must answer or explain the sentence before it"
+]
+
+semicolons = [
+    "Must have a full sentence before and after (basically a period)",
+    "OR used in a list where each item has a descriptor"
+]
+
+transitions = {
+    "however": "but; in contrast",
+    "therefore": "for that reason; as a result",
+    "moreover": "in addition; also",
+    "in addition": "also; besides",
+    "on the other hand": "in contrast; alternatively",
+    "for example": "for instance; to illustrate",
+    "as a result": "because of this; consequently",
+    "consequently": "therefore; as a result",
+    "furthermore": "moreover; in addition",
+    "nevertheless": "despite that; however"
+}
+
+english_tips = [
+    "Thesis = main argument of an essay",
+    "Topic sentence = main idea of a paragraph",
+    "Claim = what you are trying to prove",
+    "Evidence = support for your claim",
+    "Analysis = explanation of why evidence matters",
+    "Conclusion = restates argument + final insight",
+    "Avoid run-ons: split long sentences or use semicolons correctly",
+    "Comma rule: use after intro phrases (e.g., 'However, ...')",
+    "Parallel structure: keep lists grammatically consistent",
+    "Active voice is usually stronger than passive voice"
+]
+
+math_tips = [
+    "Slope formula: (y2 - y1)/(x2 - x1)",
+    "Distance: sqrt((x2-x1)^2 + (y2-y1)^2)",
+    "Quadratic: (-b +/- sqrt(b^2-4ac)) / (2a)",
+    "Discriminant (b^2-4ac): tells number of solutions",
+    "FOIL: First, Outer, Inner, Last",
+    "PEMDAS: Parentheses, Exponents, Multiply/Divide, Add/Subtract",
+    "Anything to the 0 power = 1",
+    "Negative exponent = 1 over positive exponent",
+    "Slope meanings: positive = up, negative = down, 0 = flat, undefined = vertical",
+    "y = mx + b : m = slope, b = y-intercept"
+]
+# -----------------------
+# DISPLAY FUNCTIONS
+# -----------------------
+
+def show_formulas():
+    print("\n--- FORMULA BANK ---")
+    for key in formulas:
+        print(key + ": " + formulas[key])
+
+def show_grammar():
+    print("\n--- COLON RULES ---")
+    for c in colons:
+        print("-", c)
+
+    print("\n--- SEMICOLON RULES ---")
+    for s in semicolons:
+        print("-", s)
+
+    print("\n--- TRANSITION WORDS ---")
+    for word in transitions:
+        print(word + " = " + transitions[word])
+
+    print("\n--- ENGLISH SHORTCUTS ---")
+    for tip in english_tips:
+        print("-", tip)
+
+    print("\n--- MATH SHORTCUTS ---")
+    for tip in math_tips:
+        print("-", tip)
+
+# -----------------------
+# MAIN PROGRAM
+# -----------------------
+
+def main():
+    while True:
+        print("\n--- ALGEBRA + GRAMMAR TOOL ---")
+        print("1: Show formulas")
+        print("2: Solve quadratic")
+        print("3: Find slope")
+        print("4: Distance")
+        print("5: Plug into y=mx+b")
+        print("6: Grammar + Writing + Math Help")
+        print("0: Exit")
+
+        choice = input("Choice: ")
+
+        if choice == "1":
+            show_formulas()
+
+        elif choice == "2":
+            a = float(input("a: "))
+            b = float(input("b: "))
+            c = float(input("c: "))
+            print("Solution:", solve_quadratic(a,b,c))
+
+        elif choice == "3":
+            x1 = float(input("x1: "))
+            y1 = float(input("y1: "))
+            x2 = float(input("x2: "))
+            y2 = float(input("y2: "))
+            print("Slope:", slope(x1,y1,x2,y2))
+
+        elif choice == "4":
+            x1 = float(input("x1: "))
+            y1 = float(input("y1: "))
+            x2 = float(input("x2: "))
+            y2 = float(input("y2: "))
+            print("Distance:", distance(x1,y1,x2,y2))
+
+        elif choice == "5":
+            m = float(input("m: "))
+            b = float(input("b: "))
+            x = float(input("x: "))
+            print("y =", slope_intercept(m,b,x))
+
+        elif choice == "6":
+            show_grammar()
+
+        elif choice == "0":
+            break
+
+        else:
+            print("Invalid choice")
+
+main() 
